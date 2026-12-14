@@ -10,6 +10,7 @@ import { makeServer } from './src/server.mjs';
 const usage = `Pakistan HEC Policy Assistant
 
   node cli.mjs index [--cache DIR] [--pdf-dir DIR]
+  node cli.mjs doctor [--cache DIR] [--pdf-dir DIR] [--json]
   node cli.mjs ask "question" [--scope all|ugep|gep] [--model NAME] [--json]
   node cli.mjs serve [--port 4177] [--model NAME]
   node cli.mjs evaluate [--dataset FILE] [--save FILE]
@@ -34,8 +35,21 @@ async function main() {
     console.log(usage);
     return;
   }
-  if (!['index', 'ask', 'serve', 'evaluate'].includes(command)) throw new Error('Unknown command. Run with --help.');
+  if (!['index', 'doctor', 'ask', 'serve', 'evaluate'].includes(command)) throw new Error('Unknown command. Run with --help.');
   const cache = resolve(values.cache ?? '.hec-cache');
+  if (command === 'doctor') {
+    const { checkCache } = await import('./src/doctor.mjs');
+    const report = await checkCache(cache, values['pdf-dir']);
+    if (values.json) print(report);
+    else {
+      for (const check of report.checks) {
+        console.log(check.ok ? 'OK  ' : 'FAIL', check.file, '—', check.message);
+      }
+      if (!report.ok) console.log(report.recovery);
+    }
+    if (!report.ok) process.exitCode = 1;
+    return;
+  }
   if (command === 'index') {
     const { makeIndex } = await import('./src/ingest.mjs');
     const index = await makeIndex(cache, values['pdf-dir']);

@@ -23,6 +23,18 @@ npm run ask -- "What credit hours does the bachelor capstone carry?" --scope uge
 
 The index and downloaded PDFs are stored in `.hec-cache/` and excluded from version control. Use `--cache DIR` to choose another location. If you already downloaded the documents, save them as `ugep.pdf` and `gep.pdf` in one directory, then run `npm run index -- --pdf-dir DIR`. Those files must match the pinned revisions.
 
+## Check your local files offline
+
+After indexing, run `npm run doctor` to check both PDF hashes and compare every indexed passage against a fresh extraction. This reads local files only. It leaves your cache unchanged and exits with code 1 if verification fails.
+
+If you indexed from a separate PDF directory, supply it again. For a machine-readable report, run
+
+```sh
+npm run --silent doctor -- --cache .hec-cache --pdf-dir DIR --json
+```
+
+Replace `DIR` with the folder holding both PDFs. An index can still answer queries when the PDFs are absent, but the check needs both originals. If only the index is damaged, rebuild with `npm run index` using the same paths. For a hash mismatch, keep the suspect files for comparison and build a separate cache with `npm run index -- --cache .hec-cache-new`. A changed HEC edition requires review before the pins can be updated.
+
 ## Scope and evidence
 
 | Source | PDF pages indexed |

@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node cli.mjs serve",
     "index": "node cli.mjs index",
+    "doctor": "node cli.mjs doctor",
     "ask": "node cli.mjs ask",
     "eval": "node cli.mjs evaluate",
     "test": "node --test"
