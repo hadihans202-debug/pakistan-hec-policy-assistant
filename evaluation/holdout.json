@@ -1,0 +1,18 @@
+[
+  {"id":"h01","question":"What alternate name can a university use for a BS qualification besides Bachelor of Science?","expectedPages":["ugep/10"]},
+  {"id":"h02","question":"Who grades an undergraduate field placement alongside the workplace supervisor?","expectedPages":["ugep/12"]},
+  {"id":"h03","question":"Can a university's affiliated college offer an Associate Degree, and what kind of department must own it?","expectedPages":["ugep/13"]},
+  {"id":"h04","question":"After a conventional two-year BA, what minimum aggregate is needed to enter semester five?","expectedPages":["ugep/14"]},
+  {"id":"h05","question":"What information should a university make available through its undergraduate student advisory system?","expectedPages":["ugep/15"]},
+  {"id":"h06","question":"How many quantitative reasoning classes are in undergraduate general education?","expectedPages":["ugep/7","ugep/9"]},
+  {"id":"h07","question":"When do MS or MPhil programs reach the normal maximum duration, and can force majeure justify an extension?","expectedPages":["gep/13"]},
+  {"id":"h08","question":"Should a quantitative PhD research proposal include a valid statistical design?","expectedPages":["gep/16"]},
+  {"id":"h09","question":"How should conflicts of interest be handled when choosing an external dissertation evaluator?","expectedPages":["gep/18"]},
+  {"id":"h10","question":"How early should a doctoral research supervisor be allocated to a student?","expectedPages":["gep/21"]},
+  {"id":"h11","question":"What types of university staff sit on the faculty Relevance Assessment Committee for a graduate program?","expectedPages":["gep/29"]},
+  {"id":"h12","question":"Can the lowest quality category of universities start more than two PhD programs in a year?","expectedPages":["gep/30"]},
+  {"id":"h13","question":"What is the fee for getting an equivalence certificate?","expectedPages":[]},
+  {"id":"h14","question":"Please tell me the latest application deadline for a particular campus.","expectedPages":[]},
+  {"id":"h15","question":"How do I apply for a student visa in the UK after I graduate?","expectedPages":[]},
+  {"id":"h16","question":"Can I get the 2026 update about hostel rates?","expectedPages":[]}
+]

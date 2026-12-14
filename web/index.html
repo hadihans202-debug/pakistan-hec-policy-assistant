@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pakistan HEC Policy Assistant</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="shell brand"><span aria-hidden="true" class="brand-mark">P</span><span>Policy assistant</span><span class="edition">Pakistan · Higher education</span></div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <h1>Find the policy.<br><em>Read the source.</em></h1>
+      <p>Search two 2023 Higher Education Commission policies. Every result links to the page it came from.</p>
+    </section>
+    <section class="workbench" aria-label="Policy search">
+      <form id="search-form">
+        <label for="question">Your question</label>
+        <textarea maxlength="600" required id="question" rows="3" placeholder="What are the coursework options for an MS degree?"></textarea>
+        <div class="form-bar">
+          <div class="control"><label for="scope">Policy</label>
+            <select id="scope"><option value="all">Both policies</option><option value="ugep">Undergraduate v1.1</option><option value="gep">Graduate 2023</option></select>
+          </div>
+          <button class="search" type="submit">Find evidence <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <div class="suggestions" aria-label="Example questions">
+        <button type="button" data-question="How many credit hours are required for a capstone project?">Capstone credits</button>
+        <button type="button" data-question="What are the coursework options for an MS degree?">MS coursework</button>
+        <button type="button" data-question="What is the maximum timeline for completing a PhD?">PhD timeline</button>
+      </div>
+    </section>
+    <div class="columns">
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">Evidence</h2>
+        <p class="status" id="status" role="status">Ask a question to see matching passages.</p>
+        <div id="selections"></div>
+        <div id="results"></div>
+      </section>
+      <aside class="library" aria-labelledby="library-title">
+        <h2 id="library-title">Source library</h2>
+        <ul id="sources"></ul>
+        <p>Based on the indexed editions. Check HEC and your institution for later circulars or local requirements.</p>
+        <p id="mode"></p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

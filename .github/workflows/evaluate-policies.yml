@@ -1,0 +1,22 @@
+name: Evaluate pinned policies
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run index
+      - run: npm run eval -- --save evaluation/local-development.json
+      - run: npm run eval -- --dataset evaluation/holdout.json --save evaluation/local-holdout.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: page-retrieval-evaluation
+          path: evaluation/local*.json

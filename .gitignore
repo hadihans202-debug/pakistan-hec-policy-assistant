@@ -1,0 +1,4 @@
+node_modules/
+.hec-cache/
+*.pdf
+evaluation/local*.json
